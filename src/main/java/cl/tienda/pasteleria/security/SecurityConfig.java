@@ -34,6 +34,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/auth/**", "/swagger-ui/**", "/swagger-ui.html",
                                  "/v3/api-docs/**", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/productos/**", "/api/v1/categorias/**").permitAll()
+                // el carrito persiste en la base de datos y no depende de una cuenta (alcance academico)
+                .requestMatchers("/api/v1/carrito/**").permitAll()
                 .requestMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
                 .requestMatchers("/api/v1/boletas/**").hasAnyRole("ADMIN", "VENDEDOR", "CLIENTE")
                 .requestMatchers("/api/v1/productos/**", "/api/v1/categorias/**").hasAnyRole("ADMIN", "VENDEDOR")
