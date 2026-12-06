@@ -40,9 +40,10 @@ class BoletaServiceTest {
         BoletaRequest request = new BoletaRequest(List.of(
                 new BoletaRequest.ItemRequest(producto.getId(), 2)));
 
-        var boleta = boletaService.crearBoleta(usuarioRepository.findByEmail("cliente@tienda.cl").orElseThrow(), request.items());
+        var boleta = boletaService.crearBoleta(usuarioRepository.findByEmail("cliente@gmail.com").orElseThrow(), request.items());
 
-        assertEquals(0, boleta.getTotal().compareTo(producto.getPrecio().multiply(new java.math.BigDecimal(2))));
+        java.math.BigDecimal precio = producto.getPrecioOferta() != null ? producto.getPrecioOferta() : producto.getPrecio();
+        assertEquals(0, boleta.getTotal().compareTo(precio.multiply(new java.math.BigDecimal(2))));
         assertEquals(stockAntes - 2, productoRepository.findById(producto.getId()).orElseThrow().getStock());
     }
 
@@ -53,7 +54,7 @@ class BoletaServiceTest {
                 new BoletaRequest.ItemRequest(producto.getId(), 9999)));
 
         ResponseStatusException e = assertThrows(ResponseStatusException.class,
-                () -> boletaService.crearBoleta(usuarioRepository.findByEmail("cliente@tienda.cl").orElseThrow(), request.items()));
+                () -> boletaService.crearBoleta(usuarioRepository.findByEmail("cliente@gmail.com").orElseThrow(), request.items()));
 
         assertEquals(400, e.getStatusCode().value());
         assertTrue(e.getReason().contains("Stock insuficiente"));

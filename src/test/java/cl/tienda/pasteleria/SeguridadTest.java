@@ -33,7 +33,7 @@ class SeguridadTest {
     @Test
     void loginCorrectoDevuelveToken() throws Exception {
         String respuesta = mockMvc.perform(post("/api/v1/auth/login").contentType("application/json")
-                        .content("{\"email\":\"admin@tienda.cl\",\"password\":\"123456\"}"))
+                        .content("{\"email\":\"admin@duoc.cl\",\"password\":\"123456\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.rol").value("ADMIN"))
                 .andReturn().getResponse().getContentAsString();
@@ -43,7 +43,7 @@ class SeguridadTest {
     @Test
     void loginIncorrectoDa401() throws Exception {
         mockMvc.perform(post("/api/v1/auth/login").contentType("application/json")
-                        .content("{\"email\":\"admin@tienda.cl\",\"password\":\"mala\"}"))
+                        .content("{\"email\":\"admin@duoc.cl\",\"password\":\"mala\"}"))
                 .andExpect(status().isUnauthorized());
     }
 
@@ -55,13 +55,13 @@ class SeguridadTest {
 
     @Test
     void vendedorNoPuedeListarUsuarios() throws Exception {
-        mockMvc.perform(get("/api/v1/usuarios").header("Authorization", "Bearer " + login("vendedor@tienda.cl")))
+        mockMvc.perform(get("/api/v1/usuarios").header("Authorization", "Bearer " + login("vendedor@duoc.cl")))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     void adminPuedeListarUsuarios() throws Exception {
-        mockMvc.perform(get("/api/v1/usuarios").header("Authorization", "Bearer " + login("admin@tienda.cl")))
+        mockMvc.perform(get("/api/v1/usuarios").header("Authorization", "Bearer " + login("admin@duoc.cl")))
                 .andExpect(status().isOk());
     }
 }

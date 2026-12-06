@@ -35,6 +35,7 @@ public class ProductoController {
     @PutMapping("/{id}")
     public Producto actualizar(@PathVariable Long id, @Valid @RequestBody Producto datos) {
         Producto producto = productoRepository.findById(id).orElseThrow();
+        producto.setCodigo(datos.getCodigo());
         producto.setNombre(datos.getNombre());
         producto.setDescripcion(datos.getDescripcion());
         producto.setPrecio(datos.getPrecio());

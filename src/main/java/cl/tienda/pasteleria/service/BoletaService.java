@@ -25,12 +25,20 @@ public class BoletaService {
         this.productoRepository = productoRepository;
     }
 
-    // crea la boleta: valida stock, lo descuenta y calcula el total, todo en una transaccion
     @Transactional
     public Boleta crearBoleta(Usuario usuario, java.util.List<cl.tienda.pasteleria.dto.BoletaRequest.ItemRequest> items) {
+        return crearBoleta(usuario, items, "", "Retiro en tienda");
+    }
+
+    // crea la boleta: valida stock, lo descuenta y calcula el total, todo en una transaccion
+    @Transactional
+    public Boleta crearBoleta(Usuario usuario, java.util.List<cl.tienda.pasteleria.dto.BoletaRequest.ItemRequest> items,
+                              String direccion, String entrega) {
         Boleta boleta = new Boleta();
         boleta.setFecha(LocalDateTime.now());
         boleta.setUsuario(usuario);
+        boleta.setDireccion(direccion);
+        boleta.setEntrega(entrega);
 
         BigDecimal total = BigDecimal.ZERO;
         for (cl.tienda.pasteleria.dto.BoletaRequest.ItemRequest item : items) {
@@ -43,14 +51,17 @@ public class BoletaService {
             }
             producto.setStock(producto.getStock() - item.cantidad());
 
+            BigDecimal precio = producto.getPrecioOferta() != null
+                    ? producto.getPrecioOferta() : producto.getPrecio();
+
             DetalleBoleta detalle = new DetalleBoleta();
             detalle.setProducto(producto);
             detalle.setCantidad(item.cantidad());
-            detalle.setPrecioUnitario(producto.getPrecio());
+            detalle.setPrecioUnitario(precio);
             detalle.setBoleta(boleta);
             boleta.getDetalles().add(detalle);
 
-            total = total.add(producto.getPrecio().multiply(BigDecimal.valueOf(item.cantidad())));
+            total = total.add(precio.multiply(BigDecimal.valueOf(item.cantidad())));
         }
         boleta.setTotal(total);
         return boletaRepository.save(boleta);

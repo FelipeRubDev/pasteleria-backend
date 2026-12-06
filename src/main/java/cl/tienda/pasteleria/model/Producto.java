@@ -1,6 +1,7 @@
 package cl.tienda.pasteleria.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 @Entity
@@ -11,30 +12,47 @@ public class Producto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(min = 3)
+    @Column(unique = true, nullable = false)
+    private String codigo;
+
+    @NotBlank
+    @Size(max = 100)
     @Column(nullable = false)
     private String nombre;
 
-    @Column(length = 1000)
+    @Size(max = 500)
+    @Column(length = 500)
     private String descripcion;
 
+    @NotNull
+    @DecimalMin("0")
     @Column(nullable = false)
     private BigDecimal precio;
 
+    @DecimalMin("0")
     private BigDecimal precioOferta;
 
+    @NotNull
+    @Min(0)
     @Column(nullable = false)
     private Integer stock;
 
+    @Min(0)
     private Integer stockCritico;
 
     private String imagen;
 
+    @NotNull
     @ManyToOne(optional = false)
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public String getCodigo() { return codigo; }
+    public void setCodigo(String codigo) { this.codigo = codigo; }
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
     public String getDescripcion() { return descripcion; }

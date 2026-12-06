@@ -32,6 +32,6 @@ public class BoletaController {
     @PostMapping
     public Boleta crear(@RequestBody BoletaRequest request, Authentication authentication) {
         Usuario usuario = usuarioRepository.findByEmail(authentication.getName()).orElseThrow();
-        return boletaService.crearBoleta(usuario, request.items());
+        return boletaService.crearBoleta(usuario, request.items(), request.direccion(), request.entrega());
     }
 }
